@@ -8,7 +8,7 @@
   <meta name="naver-site-verification" content="9e97a58753fde6bf47e473bc37f967f8e51d74cf" />
   <meta name="naver-site-verification" content="fa37cfc49050bca2a2c8c565215d600f4c2b2779" />
   <title>냠냠클래식 — 오늘 끌리는 그림으로 고르는 오늘의 클래식</title>
-  <meta name="description" content="오늘 마음이 가는 그림을 고르면, 오늘의 클래식이 찾아옵니다. 그림 5번 고르고 20초 만에 나만의 클래식 10곡을 추천받으세요." />
+  <meta name="description" content="오늘 마음이 가는 그림을 고르면, 오늘의 클래식이 찾아옵니다. 오늘 기분 하나와 그림 4번으로 20초 만에 나만의 클래식 10곡을 추천받으세요." />
   <link rel="canonical" href="https://www.yummyclassic.co.kr/" />
   <meta property="og:site_name" content="냠냠클래식" />
   <meta property="og:locale" content="ko_KR" />
@@ -208,6 +208,22 @@
     .pulse-dot { animation: pulse 2.4s ease-in-out infinite; }
     @keyframes pulse { 0%,100% { opacity: .4; } 50% { opacity: 1; } }
 
+    /* 2026-12-02: 오늘의 기분 카드 — 그림(Q1)보다 먼저 묻고, 고르면 Q1이 나타남 */
+    #choose.mood-pending .q1-part { display: none !important; }
+    #choose:not(.mood-pending) #mood { display: none; }
+    #mood .mood-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; max-width: 760px; margin: 1.1rem auto 0; }
+    @media (min-width: 768px) { #mood .mood-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
+    .mood-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; min-height: 132px; padding: 1rem .6rem;
+      border-radius: var(--r-lg); border: 1px solid rgba(244,233,208,.18); background: var(--mc, #5C1A33); color: var(--vanilla); cursor: pointer;
+      box-shadow: 0 18px 36px -26px rgba(0,0,0,.7); transition: transform .25s var(--ease), box-shadow .25s ease, outline-color .2s ease; outline: 3px solid transparent; outline-offset: 2px; }
+    .mood-card:hover, .mood-card:focus-visible { transform: translateY(-3px); box-shadow: 0 24px 40px -24px rgba(0,0,0,.8); }
+    .mood-card.on { outline-color: var(--apricot); }
+    .mood-card .me { font-size: 2.1rem; line-height: 1; }
+    .mood-card .mt { font-family: var(--serif-cjk), var(--serif-latin), serif; font-size: 1.25rem; font-weight: 700; }
+    .mood-card .ms { font-size: .82rem; opacity: .78; line-height: 1.35; text-align: center; }
+    .mood-chip { display: inline-flex; align-items: center; gap: .5rem; margin: .2rem auto 0; padding: .35rem .5rem .35rem .85rem; border-radius: 999px;
+      background: rgba(244,233,208,.1); border: 1px solid rgba(244,233,208,.22); color: var(--vanilla); font-size: .85rem; font-weight: 600; }
+    .mood-chip button { border: 0; border-radius: 999px; padding: .2rem .65rem; background: var(--vanilla); color: var(--wine-deep); font-size: .78rem; font-weight: 700; cursor: pointer; }
     /* Q2 tiles: paintings hung on a gallery wall */
     .tile { display: block; position: relative; overflow: hidden; border-radius: var(--r); cursor: pointer; text-align: left;
       border: 1px solid var(--line); background: var(--paper); color: var(--ink);
@@ -1507,24 +1523,31 @@
     </section>
 
     <!-- HERO + CHOICE -->
-    <section id="choose" class="stage dark-band min-h-screen pt-0 pb-20 sm:pb-28 px-4 sm:px-6">
+    <section id="choose" class="mood-pending stage dark-band min-h-screen pt-0 pb-20 sm:pb-28 px-4 sm:px-6">
       <div class="mx-auto max-w-6xl">
 
         <div class="hero-band">
         <div class="text-center max-w-3xl mx-auto">
-          <h2 class="hero-q reveal d1 font-serif text-[2.1rem] sm:text-6xl lg:text-[4.4rem] font-semibold leading-[1.1] sm:leading-[1.05] tracking-[-0.015em]" data-i18n-html="h1">그림 5번 고르면,<br /> 나만의 클래식 10곡</h2>
+          <h2 class="hero-q reveal d1 font-serif text-[2.1rem] sm:text-6xl lg:text-[4.4rem] font-semibold leading-[1.1] sm:leading-[1.05] tracking-[-0.015em]" data-i18n-html="h1">기분 하나, 그림 4번이면<br /> 나만의 클래식 10곡</h2>
           <p class="reveal d2 mt-4 sm:mt-8 text-[13px] sm:text-lg text-white/60 leading-relaxed" data-i18n-html="sub">정답은 없어요. 끌리는 쪽만 고르면 약 20초 뒤 바로 들려 드려요.</p>
           <p class="reveal d2 perks" data-i18n-html="perks"></p>
         </div>
 
+        <!-- 오늘의 기분 (2026-12-02): 그림보다 먼저 묻고, 추천곡 점수에 섞음 -->
+        <div id="mood" class="mt-2 text-center" aria-live="polite">
+          <p class="q-label text-2xl sm:text-4xl leading-tight tracking-tight" id="mood-q"><b>오늘</b>지금 기분은 어떤가요?</p>
+          <p class="mt-2 text-xs sm:text-sm text-white/55" id="mood-sub">기분 카드 한 장을 고르면 그림이 이어서 나와요.</p>
+          <div class="mood-grid" id="mood-grid" role="group" aria-labelledby="mood-q"></div>
+        </div>
+        <p id="mood-chip-row" class="q1-part text-center" hidden></p>
         <!-- Step label: sets expectations (steps + time) -->
-        <p class="reveal d3 q-label mt-2 text-center text-2xl sm:text-4xl leading-tight tracking-tight" data-i18n-html="q1"><b>Q1</b>둘 중 오늘 더 끌리는 그림은?</p>
-        <p id="q1-step" class="reveal d3 mt-2 text-center text-xs sm:text-sm text-white/55 tracking-wide"></p>
-        <p id="q1-proof" class="q1-proof" hidden></p>
+        <p class="q1-part reveal d3 q-label mt-2 text-center text-2xl sm:text-4xl leading-tight tracking-tight" data-i18n-html="q1"><b>Q1</b>둘 중 오늘 더 끌리는 그림은?</p>
+        <p id="q1-step" class="q1-part reveal d3 mt-2 text-center text-xs sm:text-sm text-white/55 tracking-wide"></p>
+        <p id="q1-proof" class="q1-part q1-proof" hidden></p>
         <p id="vs-banner" class="vs-banner" hidden></p>
 
         <!-- Choice cards -->
-        <div id="pair" class="grid-pair reveal d3 mt-4 sm:mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:gap-7" aria-live="polite">
+        <div id="pair" class="q1-part grid-pair reveal d3 mt-4 sm:mt-5 grid grid-cols-2 gap-3 sm:gap-5 lg:gap-7" aria-live="polite">
           <article class="card skel h-[46vh] min-h-[280px] max-h-[460px] sm:max-h-none sm:h-[540px] lg:h-[640px]" aria-hidden="true"></article>
           <article class="card skel h-[46vh] min-h-[280px] max-h-[460px] sm:max-h-none sm:h-[540px] lg:h-[640px]" aria-hidden="true"></article>
         </div>
@@ -1533,9 +1556,9 @@
           (function () {
             try {
               var T = {
-                ko: { h1: '그림 5번 고르면,<br /> 나만의 클래식 10곡', sub: '정답은 없어요. 끌리는 쪽만 고르면 약 20초 뒤 바로 들려 드려요.', perks: '<span>맞춤 클래식 10곡</span><span>어울리는 화가·소설</span><span>이번 주 음악회·전시</span>', q1: '<b>Q1</b>둘 중 오늘 더 끌리는 그림은?', hint: '오래 고민하지 마세요. 첫인상이 가장 솔직해요.' },
-                en: { h1: 'Pick 5 paintings,<br /> get your 10 classical pieces', sub: 'No right answers. Just go with what draws you; your music is ready to play in about 20 seconds.', perks: '<span>10 pieces for you</span><span>Painters & novels to match</span><span>Concerts & exhibitions</span>', q1: '<b>Q1</b>Which painting draws you more today?', hint: "Don't overthink it. First impressions are the most honest." },
-                ja: { h1: '絵を5回選べば、<br />あなただけのクラシック10曲', sub: '正解はありません。惹かれる方を選ぶだけで、約20秒後にすぐ聴けます。', perks: '<span>あなたに合う10曲</span><span>合う画家・小説</span><span>コンサート・展示</span>', q1: '<b>Q1</b>今日はどちらの絵に惹かれますか?', hint: '深く考えないで。第一印象がいちばん正直です。' }
+                ko: { h1: '기분 하나, 그림 4번이면<br /> 나만의 클래식 10곡', sub: '정답은 없어요. 끌리는 쪽만 고르면 약 20초 뒤 바로 들려 드려요.', perks: '<span>맞춤 클래식 10곡</span><span>어울리는 화가·소설</span><span>이번 주 음악회·전시</span>', q1: '<b>Q1</b>둘 중 오늘 더 끌리는 그림은?', hint: '오래 고민하지 마세요. 첫인상이 가장 솔직해요.' },
+                en: { h1: 'One mood, 4 paintings,<br /> your 10 classical pieces', sub: 'No right answers. Just go with what draws you; your music is ready to play in about 20 seconds.', perks: '<span>10 pieces for you</span><span>Painters & novels to match</span><span>Concerts & exhibitions</span>', q1: '<b>Q1</b>Which painting draws you more today?', hint: "Don't overthink it. First impressions are the most honest." },
+                ja: { h1: '気分ひとつ、絵を4回で<br />あなただけのクラシック10曲', sub: '正解はありません。惹かれる方を選ぶだけで、約20秒後にすぐ聴けます。', perks: '<span>あなたに合う10曲</span><span>合う画家・小説</span><span>コンサート・展示</span>', q1: '<b>Q1</b>今日はどちらの絵に惹かれますか?', hint: '深く考えないで。第一印象がいちばん正直です。' }
               };
               var L = new URLSearchParams(location.search).get('lang');
               if (!T[L]) { try { L = localStorage.getItem('vo-lang'); } catch (e) {} }
@@ -1565,13 +1588,64 @@
             } catch (e) {}
           })();
         </script>
+        <script>
+          // 오늘의 기분 카드: app.js보다 먼저 그려서 바로 고를 수 있게. 선택은 window.__ycMood에 두고 app.js가 읽음
+          (function () {
+            var root = document.getElementById('choose'), grid = document.getElementById('mood-grid'); if (!root || !grid) return;
+            var L = window.__ycLang || 'ko', K = L === 'ko' ? 1 : L === 'ja' ? 2 : 0;
+            var M = window.__ycMoods = [
+              ['flutter', '😊', ['Fluttery', '설레요', 'ときめく'], ['A heart-skipping day', '마음이 두근거리는 날', '胸が高鳴る日'], '#A23A56'],
+              ['calm', '😌', ['Calm', '평온해요', 'おだやか'], ['A day to rest quietly', '잔잔하게 쉬고 싶은 날', '静かに休みたい日'], '#4F6B5A'],
+              ['tired', '😮‍💨', ['Worn out', '지쳤어요', '疲れた'], ['A day that needs comfort', '위로가 필요한 날', '慰めがほしい日'], '#6B5A7A'],
+              ['blue', '😔', ['Blue', '울적해요', 'ゆううつ'], ['A day my heart sinks', '마음이 가라앉은 날', '心が沈む日'], '#3E4E6E'],
+              ['lively', '😆', ['Upbeat', '신나요', 'ごきげん'], ['A day full of energy', '기운이 넘치는 날', '元気いっぱいの日'], '#B5662A'],
+              ['restless', '😤', ['Restless', '답답해요', 'もやもや'], ['A day to let it all out', '시원하게 풀고 싶은 날', 'すっきりしたい日'], '#7A2E26']
+            ];
+            var TX = { q: ['<b>TODAY</b>How are you feeling right now?', '<b>오늘</b>지금 기분은 어떤가요?', '<b>今日</b>いまの気分は?'],
+              s: ['Pick one mood card and the paintings follow.', '기분 카드 한 장을 고르면 그림이 이어서 나와요.', '気分カードを1枚選ぶと、絵が続きます。'],
+              c: ['Today’s mood', '오늘 기분', '今日の気分'], ch: ['Change', '바꾸기', '変える'] };
+            document.getElementById('mood-q').innerHTML = TX.q[K];
+            document.getElementById('mood-sub').textContent = TX.s[K];
+            var q = new URLSearchParams(location.search);
+            // SNS 쇼츠 그림(?q1=)이나 공유 결과(?e=&p=)로 들어오면 기분은 건너뜀
+            if (q.get('q1') || (q.get('e') && q.get('p'))) { root.classList.remove('mood-pending'); return; }
+            var chip = document.getElementById('mood-chip-row');
+            function showChip(m) {
+              if (!m) { chip.hidden = true; chip.innerHTML = ''; return; }
+              chip.innerHTML = '<span class="mood-chip">' + TX.c[K] + ': ' + m[1] + ' ' + m[2][K] + ' <button type="button">' + TX.ch[K] + '</button></span>';
+              chip.hidden = false;
+              chip.querySelector('button').onclick = function () { open(true); };
+            }
+            function open(scroll) {
+              root.classList.add('mood-pending'); showChip(null);
+              if (scroll) document.getElementById('mood').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            window.__ycMoodReset = function () { window.__ycMood = null; grid.querySelectorAll('.mood-card').forEach(function (b) { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }); open(false); };
+            M.forEach(function (m) {
+              var b = document.createElement('button');
+              b.type = 'button'; b.className = 'mood-card'; b.style.setProperty('--mc', m[4]); b.setAttribute('aria-pressed', 'false');
+              b.innerHTML = '<span class="me" aria-hidden="true">' + m[1] + '</span><span class="mt">' + m[2][K] + '</span><span class="ms">' + m[3][K] + '</span>';
+              b.addEventListener('click', function () {
+                window.__ycMood = m[0];
+                grid.querySelectorAll('.mood-card').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+                try { track('mood_pick', { mood: m[0] }); } catch (e) {}
+                setTimeout(function () {
+                  root.classList.remove('mood-pending'); showChip(m);
+                  try { window.dispatchEvent(new CustomEvent('yc-mood', { detail: m[0] })); window.dispatchEvent(new Event('resize')); } catch (e) {}
+                  var hd = document.querySelector('header'), top = chip.getBoundingClientRect().top + scrollY - ((hd && hd.offsetHeight) || 64) - 8; window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+                }, 220);
+              });
+              grid.appendChild(b);
+            });
+          })();
+        </script>
         <img id="src-apotheosis" hidden alt="" loading="lazy" src="assets/apotheosis.jpg" />
 
-        <p class="mt-7 text-center text-xs text-white/40 flex items-center justify-center gap-2">
+        <p class="q1-part mt-7 text-center text-xs text-white/40 flex items-center justify-center gap-2">
           <span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-200/70 pulse-dot"></span>
           <span data-i18n="hint">오래 고민하지 마세요. 첫인상이 가장 솔직해요.</span>
         </p>
-        <div class="mt-4 flex justify-center">
+        <div class="q1-part mt-4 flex justify-center">
           <button id="pair-swap" type="button" class="btn btn-ghost pair-swap-big"></button>
         </div>
         </div>
@@ -1898,7 +1972,7 @@
   <script>(function(){var a=document.getElementById('footer-mail');if(!a)return;var m=a.dataset.u+'@'+a.dataset.d;a.href='mailto:'+m;a.textContent=m;})();</script>
 
   <script defer src="/assets/lp.js?v=1120"></script>
-  <script defer src="/assets/app.js?v=1120b"></script>
+  <script defer src="/assets/app.js?v=1202m"></script>
   <script>
     // 결과 화면의 바깥 링크 클릭(공연·전시 예매, 음반 등)과 섹션 도달을 기록
     (function () {

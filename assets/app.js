@@ -232,7 +232,7 @@
       metaDesc: 'Pick the painting that draws you today, and today’s classical music finds you.',
       navCta: 'Find today’s classical →', navMap: 'Era map', navToday: 'Painting of the day',
       eyebrow: 'Today · Art × Classical',
-      h1: 'Pick 5 paintings,<br /> get your 10 classical pieces',
+      h1: 'One mood, 4 paintings,<br /> your 10 classical pieces',
       sub: 'No right answers. Just go with what draws you; your music is ready to play in about 20 seconds.',
       perks: '<span>10 pieces for you</span><span>Painters & novels to match</span><span>Concerts & exhibitions</span>',
       q1: '<b>Q1</b>Which painting draws you more today?',
@@ -262,7 +262,7 @@
       metaDesc: '오늘 마음이 가는 그림을 고르면, 오늘의 클래식이 찾아옵니다.',
       navCta: '오늘의 클래식 찾기 →', navMap: '사조 지도', navToday: '오늘의 그림',
       eyebrow: 'Today · 오늘의 클래식',
-      h1: '그림 5번 고르면,<br /> 나만의 클래식 10곡',
+      h1: '기분 하나, 그림 4번이면<br /> 나만의 클래식 10곡',
       sub: '정답은 없어요. 끌리는 쪽만 고르면 약 20초 뒤 바로 들려 드려요.',
       perks: '<span>맞춤 클래식 10곡</span><span>어울리는 화가·소설</span><span>이번 주 음악회·전시</span>',
       q1: '<b>Q1</b>둘 중 오늘 더 끌리는 그림은?',
@@ -292,7 +292,7 @@
       metaDesc: '今日心が向かう絵を選ぶと、今日のクラシックが届きます。',
       navCta: '今日のクラシックを探す →', navMap: '流派マップ', navToday: '今日の一枚',
       eyebrow: 'Today · 今日のクラシック',
-      h1: '絵を5回選べば、<br />あなただけのクラシック10曲',
+      h1: '気分ひとつ、絵を4回で<br />あなただけのクラシック10曲',
       sub: '正解はありません。惹かれる方を選ぶだけで、約20秒後にすぐ聴けます。',
       perks: '<span>あなたに合う10曲</span><span>合う画家・小説</span><span>コンサート・展示</span>',
       q1: '<b>Q1</b>今日はどちらの絵に惹かれますか?',
@@ -320,7 +320,7 @@
     // ---- Q2 as rounds: four paintings a round, one pick each ----
     Object.assign(I18N.en, {
       r2Title: '<b>Q2</b>Round by round, just one painting',
-      r2Sub: 'Three rounds of four paintings. In each round, pick the one that draws you most today. Hover over a painting to see it large (on a phone, press and hold).',
+      r2Sub: 'Two rounds of four paintings. In each round, pick the one that draws you most today. Hover over a painting to see it large (on a phone, press and hold).',
       rRound: '{n} / {t}', rPickOne: 'Just one of these', rCount: '{n} of {t} picked',
       rPrev: '← Previous round', r2Back: 'Start over',
       rDone: 'Today’s {n} paintings are in!', rDoneSub: 'Tap a painting or a dot to change that round.',
@@ -330,7 +330,7 @@
     });
     Object.assign(I18N.ko, {
       r2Title: '<b>Q2</b>라운드마다, 끌리는 한 장만',
-      r2Sub: '4점씩 3라운드예요. 라운드마다 오늘 더 끌리는 그림 한 장만 골라 주세요. 그림에 마우스를 올리면 크게 보여요 (휴대폰은 길게 누르기).',
+      r2Sub: '4점씩 2라운드예요. 라운드마다 오늘 더 끌리는 그림 한 장만 골라 주세요. 그림에 마우스를 올리면 크게 보여요 (휴대폰은 길게 누르기).',
       rRound: '{n} / {t}', rPickOne: '이 중 한 장만', rCount: '{t}라운드 중 {n}라운드 완료',
       rPrev: '← 이전 라운드', r2Back: '처음으로',
       rDone: '오늘의 그림 {n}점이 모였어요!', rDoneSub: '그림이나 위의 점을 누르면 그 라운드를 다시 고를 수 있어요.',
@@ -340,7 +340,7 @@
     });
     Object.assign(I18N.ja, {
       r2Title: '<b>Q2</b>ラウンドごとに、惹かれる1枚だけ',
-      r2Sub: '4枚ずつ3ラウンドです。各ラウンドで、今日いちばん惹かれる絵を1枚だけ選んでください。絵にマウスを重ねると大きく見られます(スマホは長押し)。',
+      r2Sub: '4枚ずつ2ラウンドです。各ラウンドで、今日いちばん惹かれる絵を1枚だけ選んでください。絵にマウスを重ねると大きく見られます(スマホは長押し)。',
       rRound: '{n} / {t}', rPickOne: 'この中から1枚だけ', rCount: '{t}ラウンド中{n}ラウンド完了',
       rPrev: '← 前のラウンド', r2Back: '最初へ',
       rDone: '今日の{n}枚がそろいました!', rDoneSub: '絵か上の点を押すと、そのラウンドを選び直せます。',
@@ -430,9 +430,9 @@
     }
     // ---------- 2) State ----------
     if (MOBILE) {
-      Object.assign(I18N.en, { r2Sub: 'Three rounds of four paintings. In each round, pick the one that draws you most today. Press and hold a painting to see it large.' });
-      Object.assign(I18N.ko, { r2Sub: '4점씩 3라운드예요. 라운드마다 오늘 더 끌리는 그림 한 장만 골라 주세요. 그림을 길게 누르면 크게 보여요.' });
-      Object.assign(I18N.ja, { r2Sub: '4枚ずつ3ラウンドです。各ラウンドで、今日いちばん惹かれる絵を1枚だけ選んでください。絵を長押しすると大きく見られます。' });
+      Object.assign(I18N.en, { r2Sub: 'Two rounds of four paintings. In each round, pick the one that draws you most today. Press and hold a painting to see it large.' });
+      Object.assign(I18N.ko, { r2Sub: '4점씩 2라운드예요. 라운드마다 오늘 더 끌리는 그림 한 장만 골라 주세요. 그림을 길게 누르면 크게 보여요.' });
+      Object.assign(I18N.ja, { r2Sub: '4枚ずつ2ラウンドです。各ラウンドで、今日いちばん惹かれる絵を1枚だけ選んでください。絵を長押しすると大きく見られます。' });
     }
     Object.assign(I18N.en, { readOpen: 'Why these paintings? ▼', readClose: 'Close ▲' });
     Object.assign(I18N.ko, { readOpen: '이 그림들에 끌린 이유 보기 ▼', readClose: '접기 ▲' });
@@ -1314,14 +1314,36 @@
       });
       return (ENG[era] = { items, pv });
     }
+    // ---- 오늘의 기분 카드 (2026-12-02): 고른 기분의 키워드를 곡 점수에 섞음 (그림 70% + 기분 30%) ----
+    const MOOD_TAGS = {
+      flutter:  { love: 3, joy: 1, youth: 1, dance: 1, longing: 1 },
+      calm:     { serene: 3, nature: 2, contemplative: 1, light: 1 },
+      tired:    { tender: 3, intimate: 2, serene: 1, sacred: 1, light: 1 },
+      blue:     { melancholy: 3, longing: 2, solitude: 2, nostalgia: 1, night: 1 },
+      lively:   { joy: 3, dance: 2, speed: 1, humour: 1 },
+      restless: { storm: 2, drama: 2, heroic: 2, grandeur: 1, speed: 1 },
+    };
+    const MOOD_W = 0.3;
+    const curMood = () => (window.__ycMood && MOOD_TAGS[window.__ycMood]) ? window.__ycMood : null;
+    function moodFit(x, m) {
+      const M = MOOD_TAGS[m]; let s = 0, n = 0;
+      Object.entries(M).forEach(([t, w]) => { n += w * w; if (x.v[t]) s += w * x.v[t]; });
+      return s / ((Math.sqrt(n) || 1) * x.n);
+    }
     // Ranked pieces for one painting, each with the two tags that carried the match
     function rankFor(era, pid) {
       const E = engPrep(era), P = E.pv[pid];
       if (!P) return [];
+      const md = curMood();
       return E.items.map(x => {
         let s = 0; const parts = [];
         Object.keys(P.v).forEach(t => { if (x.v[t]) { const c = P.v[t] * x.v[t]; s += c; parts.push([t, c]); } });
         s = s / (P.n * x.n);
+        if (md) {
+          s = s * (1 - MOOD_W) + moodFit(x, md) * MOOD_W;
+          // a piece reached through the mood alone still shows why: the mood keywords it carries
+          if (!parts.length) Object.entries(MOOD_TAGS[md]).forEach(([t, w]) => { if (x.v[t]) parts.push([t, w * x.v[t]]); });
+        }
         parts.sort((a, b) => b[1] - a[1]);
         return { x, s, why: parts.slice(0, 2).map(p => p[0]) };
       }).filter(r => r.s > 0).sort((a, b) => b.s - a.s);
@@ -1853,6 +1875,9 @@
         if (lang === 'ko') line = (pn ? '고른 그림: ' + pn + '. ' : '') + (x ? (y ? x + '에서 ' + y + roKo(y) + ' 흐르는 열 곡이에요.' : x + '에 닿은 열 곡이에요.') : '');
         else if (lang === 'ja') line = (pn ? '選んだ絵: ' + pn + '。' : '') + (x ? (y ? x + 'から' + y + 'へ流れる10曲です。' : x + 'に寄り添う10曲です。') : '');
         else line = (pn ? 'Your picks: ' + pn + '. ' : '') + (x ? (y ? 'Ten pieces flowing from ' + x + ' to ' + y + '.' : 'Ten pieces close to ' + x + '.') : '');
+        { const md = curMood(), mm = md && (window.__ycMoods || []).find(m => m[0] === md);
+          if (mm) { const nm = mm[2][lang === 'ko' ? 1 : lang === 'ja' ? 2 : 0];
+            line = (lang === 'ko' ? '오늘 기분 ‘' + nm + '’도 함께 담았어요. ' : lang === 'ja' ? '今日の気分「' + nm + '」も一緒に込めました。' : 'Today’s mood, “' + nm + '”, is mixed in too. ') + line; } }
         sub.textContent = line || t.plSub;
       }
     }
@@ -3905,7 +3930,7 @@
         { en: 'Love & dream', ko: '사랑·몽환', ja: '愛と夢', ids: ['kiss', 'francesca', 'ophelia', 'titania', 'shalott', 'algiers', 'hylas', 'huguenot', 'proserpine', 'beatrix', 'goldenstairs', 'flamingjune', 'aprillove', 'lastengland', 'esther', 'atala', 'belledame', 'eugenie'] },
       ],
     };
-    const ROUNDS = 3;   // PC and phones alike (PC was 6 until 2026-10-19)
+    const ROUNDS = 2;   // PC and phones alike (PC was 6 until 2026-10-19; 3 until 2026-12-02, when the mood card took one question's place)
     const groupName = g => g[lang === 'ja' ? 'ja' : lang === 'ko' ? 'ko' : 'en'];
     const groupFor = id => { for (const era of ['classic', 'romantic']) { const g = (GROUPS[era] || []).find(g => g.ids.includes(id)); if (g) return g; } return null; };
     // Mixed rounds: every round shows two classic-style and two romantic-style paintings, from two different
@@ -4265,14 +4290,15 @@
       else if (roundIdx > 0) goRound(roundIdx - 1);
     });
     r2Go.addEventListener('click', goResult);
-    document.getElementById('r2-back').addEventListener('click', () => reset());
+    document.getElementById('r2-back').addEventListener('click', () => { moodAgain(); reset(); });
 
     pair.addEventListener('click', (e) => { const c = e.target.closest('.card'); if (c) q1Choose(c); });
     pair.addEventListener('keydown', (e) => {
       const c = e.target.closest('.card');
       if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); q1Choose(c); }
     });
-    document.getElementById('r-reset').addEventListener('click', () => { reset(); redeal(); });
+    const moodAgain = () => { try { window.__ycMoodReset && window.__ycMoodReset(); } catch (e) {} };
+    document.getElementById('r-reset').addEventListener('click', () => { moodAgain(); reset(); redeal(); });
     document.querySelectorAll('.go-pieces').forEach(b => b.addEventListener('click', () =>
       document.getElementById('pieces').scrollIntoView({ behavior: 'smooth', block: 'start' })));
 
@@ -4610,7 +4636,7 @@
         by: B('Vincent van Gogh', '빈센트 반 고흐', 'フィンセント・ファン・ゴッホ'), y: '1889' } };
     const Q1_PER = 1;   // questions per kind: 1 building + 1 figure, PC and phones alike (PC was 2 + 2 until 2026-10-19)
     const Q1_N = Q1_PER * 2;
-    const PICKS_N = Q1_N + ROUNDS;   // 첫 화면 약속 "그림 5번" = Q1 2 + Q2 3. 진행 표시는 이 전체 기준
+    const PICKS_N = Q1_N + ROUNDS;   // 첫 화면 약속 "그림 4번" = Q1 2 + Q2 2 (오늘의 기분 카드는 그 앞, 2026-12-02). 진행 표시는 이 전체 기준
     const AL = a => Array.isArray(a) ? a[lang === 'ja' ? 2 : lang === 'ko' ? 1 : 0] : a;   // [en, ko, ja] → current language
     let q1 = [], pairDirty = true, q1Votes = [], q1Idx = 0, q1Lock = false;
     // Q1 alone only gives a first lean; the final style also counts the six Q2 picks (see finalEra)
@@ -4712,6 +4738,7 @@
     let q1SeenSent = false;
     function q1SeenCheck() {
       if (q1SeenSent || q1Idx !== 0 || restored) return;
+      if (document.getElementById('choose').classList.contains('mood-pending')) return;
       if (!cards.length || !cards.every(c => { const im = c.querySelector('img.photo'); return im && im.complete && im.naturalWidth > 0; })) return;
       const root = document.documentElement;
       if (root.classList.contains('daily-on') || root.classList.contains('intro-on')) return;
@@ -4732,6 +4759,7 @@
       }
       pair.style.setProperty('--pair-h', Math.max(190, Math.min(440, h)) + 'px');
     }
+    addEventListener('yc-mood', () => { try { fitPair(); q1SeenCheck(); } catch (e) {} });
     let fitBound = false;
     function renderPair() {
       if (!fitBound) { fitBound = true; addEventListener('resize', fitPair); (document.fonts && document.fonts.ready || Promise.resolve()).then(fitPair); setTimeout(fitPair, 600); }
@@ -4797,7 +4825,7 @@
     const shareBase = () => /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname) ? location.origin + '/s' : baseUrl();
     function tasteUrl() {
       const q = new URLSearchParams();
-      q.set('e', currentEra); q.set('p', [...picks].join(',')); q.set('a', q1Votes.map(e => e[0]).join('')); q.set('lang', lang);
+      q.set('e', currentEra); q.set('p', [...picks].join(',')); q.set('a', q1Votes.map(e => e[0]).join('')); q.set('lang', lang); if (curMood()) q.set('md', curMood());
       { const sel = selected(); if (sel.length) q.set('t', dominantMood(sel)); }
       // visit tag so GA4 counts friends who open a shared result separately from direct visits
       q.set('utm_source', 'share'); q.set('utm_medium', 'referral');
@@ -5132,15 +5160,16 @@
       pick(e);
       q1Votes = (q.get('a') || '').split('').map(ch => ch === 'c' ? 'classic' : ch === 'r' ? 'romantic' : null).filter(Boolean).slice(0, Q1_N);
       q1Idx = Q1_N - 1;
+      { const md = q.get('md'); if (md && MOOD_TAGS[md]) window.__ycMood = md; }
       picks = new Set(valid);
       restored = true; roundIdx = -1;
       renderTiles(); syncResult();
       if (!OWN_LAST) document.getElementById('shared-banner').classList.remove('hidden');
       setTimeout(() => result.scrollIntoView({ behavior: 'auto', block: 'start' }), 700);
     }
-    document.getElementById('shared-try').addEventListener('click', () => reset());
+    document.getElementById('shared-try').addEventListener('click', () => { moodAgain(); reset(); });
     document.getElementById('restart').addEventListener('click', () => {
-      reset(true);
+      moodAgain(); reset(true);
       redeal();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
