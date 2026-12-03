@@ -989,7 +989,17 @@
     .daily-pick { min-width: 0; min-height: 3.6rem; padding: .5rem .8rem; font-size: .98rem; font-weight: 700; line-height: 1.3; white-space: normal; word-break: keep-all; text-align: center; }
     .daily-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.2rem; }
     html.daily-fr .daily-links { display: none !important; }
-    html.daily-fr #daily-last { display: none !important; }
+    html.daily-fr #daily-last, html.daily-fr .daily-pair { display: none !important; }
+    /* 2026-12-04: the mood + painting button is the hero (3x the old height); list and mini-room share one row */
+    .daily-act .btn-primary.daily-hero { min-height: 12rem; padding: 1.2rem 1.2rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7rem;
+      border-radius: var(--r-lg); box-shadow: 0 14px 40px -12px rgba(0,0,0,.55); }
+    .daily-hero .dh-t { font-size: 1.6rem; line-height: 1.3; font-weight: 800; letter-spacing: -.02em; }
+    .daily-hero .dh-s { font-size: 1rem; font-weight: 600; opacity: .85; line-height: 1.45; }
+    .daily-hero .dh-s:empty { display: none; }
+    html.daily-fr .daily-act .btn-primary.daily-hero { min-height: 5rem; }
+    html.daily-fr .daily-hero .dh-t { font-size: 1.25rem; }
+    .daily-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; width: 100%; }
+    .daily-pair .daily-pick { width: 100%; max-width: none; min-height: 3.8rem; }
     @media (max-width: 899px) { .daily-pic { aspect-ratio: 16 / 9; } .daily-pick { min-height: 3rem; } .daily-act { gap: .5rem; } .daily-in { gap: .9rem; } }
     .daily-link { background: none; border: 0; padding: .35rem .2rem; font: inherit; font-size: .85rem; color: rgba(244,233,208,.78); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
     .daily-link:hover { color: #F4E9D0; }
@@ -1003,6 +1013,9 @@
       .daily-act { grid-area: act; align-items: flex-start; }
       .daily-act .btn-primary { padding: 0 2.6rem; min-height: 4.2rem; font-size: 1.2rem; }
       .daily-act .btn-primary { width: 100%; max-width: 30rem; }
+      .daily-act .btn-primary.daily-hero { min-height: 13rem; }
+      .daily-hero .dh-t { font-size: 1.9rem; }
+      .daily-pair { max-width: 30rem; }
       .daily-pick { width: 100%; max-width: 30rem; min-height: 3.6rem; font-size: 1rem; padding: .5rem 1rem; }
       .daily-links { justify-content: flex-start; }
       .daily-kick { font-size: 14px; }
@@ -1042,15 +1055,21 @@
     .intro-msg:hover { background: var(--apricot-deep); color: #fff; }
     @keyframes introMsg { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
     @media (max-height: 620px) and (max-width: 899px) { .intro-sub { display: none; } }
+    /* 2026-12-04: start screen = message + one button, centred */
+    .intro-in { justify-content: center; align-items: center; height: 100%; }
+    .intro-copy { align-items: center; text-align: center; max-width: 40rem; gap: 1rem; }
+    .intro-sub { word-break: keep-all; }
+    .intro-act { align-items: stretch; width: 100%; max-width: 30rem; margin-top: 1rem; }
+    .intro-cta { min-height: 5rem; font-size: 1.3rem; font-weight: 800; word-break: keep-all; }
     @media (min-width: 900px) {
       .intro { padding: calc(64px + 2.5rem) 2.5rem 2.5rem; }
-      .intro-in { flex-direction: row; align-items: center; gap: clamp(2.5rem, 5vw, 5rem); }
-      .intro-copy { order: 0; flex: 1 1 0; gap: 1.4rem; }
+      .intro-in { flex-direction: column; align-items: center; justify-content: center; gap: 0; }
+      .intro-copy { order: 0; flex: none; gap: 1.4rem; }
       .intro-kick { font-size: 14px; }
       .intro-h { font-size: clamp(2.3rem, 3.6vw, 3.4rem); line-height: 1.25; }
-      .intro-sub { font-size: 1.15rem; max-width: 30rem; }
-      .intro-act { align-items: flex-start; margin-top: .5rem; }
-      .intro-cta { padding: 0 2.6rem; font-size: 1.12rem; min-height: 3.75rem; }
+      .intro-sub { font-size: 1.15rem; max-width: 34rem; }
+      .intro-act { align-items: stretch; margin-top: 1.4rem; }
+      .intro-cta { padding: 0 2.6rem; font-size: 1.45rem; min-height: 5.6rem; }
       .intro-meta { text-align: left; font-size: .9rem; }
       .intro-ex { flex: 1 1 0; align-self: stretch; max-height: 40rem; padding: 1.1rem; gap: .9rem; }
       .intro-ex-k { font-size: 13px; }
@@ -1387,7 +1406,7 @@
         const skipParam = ['utm_source', 'utm_medium', 'utm_campaign', 'fbclid', 'igshid', 'e', 'vm', 'pr', 'go'].some(k => q.has(k));
         const sns = /instagram\.com|facebook\.com|fb\.me|threads\.net|blog\.naver\.com|band\.us|kakao|t\.co\/|linkedin\.com/i.test(ref);
         const started = sessionStorage.getItem('yc-started') === '1';
-        const INTRO_ON = false; // 2026-10-23: 소개 화면 없이 첫 화면 = Q1 (다시 켜려면 true)
+        const INTRO_ON = true; // 2026-12-04: 첫 방문자는 '오늘 기분 + 명화로 클래식 추천' 한 줄과 시작 버튼만 있는 첫 화면 (끄려면 false)
         // 2026-10-26: a returning visitor who finished the test opens on "today's menu" (no sign-up, kept on this device)
         // links a friend sent (shared result, match, Q1, and early 'today's menu' links without ?td) open what was sent, not my own menu
         const dailySkip = ['e', 'vm', 'pr', 'go', 'q1'].some(k => q.has(k)) || (/^(daily|share)$/.test(q.get('utm_source') || '') && !q.has('td'));
@@ -1397,8 +1416,6 @@
         if (me && !dailySkip && !started && location.hash !== '#choose') { document.documentElement.classList.add('daily-on'); return; }
         if (INTRO_ON && !skipParam && !sns && !started && location.hash !== '#choose') {
           document.documentElement.classList.add('intro-on');
-          const l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.setAttribute('fetchpriority', 'high'); l.referrerPolicy = 'no-referrer';
-          l.setAttribute('imagesrcset', '/img/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/500px-Monet_-_Impression%2C_Sunrise.jpg 500w, /img/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/960px-Monet_-_Impression%2C_Sunrise.jpg 960w'); l.setAttribute('imagesizes', '(max-width: 700px) 92vw, 560px'); document.head.appendChild(l);
         }
       } catch (e) {}
     })();
@@ -1482,9 +1499,11 @@
           <ul class="daily-list"><li id="daily-li"></li></ul>
         </figure>
         <div class="daily-act">
-          <button type="button" id="daily-listen" class="btn btn-primary"></button>
-          <button type="button" id="daily-last" class="btn btn-ghost daily-pick"></button>
-          <button type="button" id="daily-retest" class="btn btn-primary"></button>
+          <button type="button" id="daily-retest" class="btn btn-primary daily-hero"><span class="dh-t"></span><span class="dh-s"></span></button>
+          <div class="daily-pair">
+            <button type="button" id="daily-last" class="btn btn-ghost daily-pick"></button>
+            <button type="button" id="daily-room" class="btn btn-ghost daily-pick"></button>
+          </div>
           <div class="daily-links">
             <button type="button" id="daily-share" class="daily-link" hidden></button>
             <a id="daily-follow" class="daily-link" href="https://blog.naver.com/hyveritas" target="_blank" rel="noopener" hidden></a>
@@ -1497,28 +1516,13 @@
     <section id="intro" class="intro dark-band" aria-labelledby="intro-h">
       <div class="intro-in">
         <div class="intro-copy">
-          <p class="intro-kick" data-i18n="introKicker">Today’s classical, chosen by a painting</p>
-          <h1 id="intro-h" class="intro-h font-serif" data-i18n-html="introH1">당신이 선택한 그림이<br />오늘의 클래식을<br />추천해 줍니다</h1>
-          <p class="intro-sub" data-i18n="introSub">Pick a few paintings and get one piece for your mood in about 20 seconds.</p>
+          <p class="intro-kick" data-i18n="introKicker">오늘의 클래식</p>
+          <h1 id="intro-h" class="intro-h font-serif" data-i18n-html="introH1">오늘 기분과<br />끌리는 명화로<br />클래식을 추천해 드려요</h1>
+          <p class="intro-sub" data-i18n="introSub">기분 하나, 그림 몇 장만 고르면 20초 안에 나만의 클래식 10곡이 나와요.</p>
           <div class="intro-act">
-            <button type="button" id="intro-go" class="btn btn-primary intro-cta" data-i18n="introCta">Start choosing</button>
-            <p class="intro-meta" data-i18n="introMeta">About 20 sec · No sign-up · No wrong answers</p>
+            <button type="button" id="intro-go" class="btn btn-primary intro-cta" data-i18n="introCta">오늘 기분으로 시작하기 →</button>
           </div>
         </div>
-        <figure class="intro-ex">
-          <figcaption class="intro-ex-k" data-i18n="introExLabel">Your result looks like this</figcaption>
-          <div class="intro-pic"><img id="intro-img" alt="" referrerpolicy="no-referrer" fetchpriority="high" width="960" height="744" /></div>
-          <script>(function(){var i=document.getElementById('intro-img');if(!document.documentElement.classList.contains('intro-on'))return;i.onerror=function(){i.onerror=null;i.removeAttribute('srcset');i.src='https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/500px-Monet_-_Impression%2C_Sunrise.jpg';};i.sizes='(max-width: 700px) 92vw, 560px';i.srcset='/img/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/500px-Monet_-_Impression%2C_Sunrise.jpg 500w, /img/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/960px-Monet_-_Impression%2C_Sunrise.jpg 960w';i.src='/img/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/500px-Monet_-_Impression%2C_Sunrise.jpg';})();</script>
-          <div class="intro-ex-row">
-            <div class="intro-ex-txt">
-              <span class="intro-ex-s" data-i18n="introExKick">Today’s classical</span>
-              <span class="intro-ex-t font-serif" data-i18n="introExPiece">Debussy, “Clair de lune”</span>
-              <span class="intro-ex-s" data-i18n="introExWhy">For a day you chose Monet’s Impression, Sunrise</span>
-            </div>
-            <button type="button" id="intro-play" class="intro-play" data-i18n-aria="introPlayAria" aria-label="Play" aria-controls="intro-msg"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-          </div>
-          <button type="button" id="intro-msg" class="intro-msg" hidden><span data-i18n="introPlayMsg">This is a sample. Pick a few paintings and in 20 seconds you can play your own piece.</span> <b data-i18n="introPlayGo">Start now →</b></button>
-        </figure>
       </div>
     </section>
 
@@ -1972,7 +1976,7 @@
   <script>(function(){var a=document.getElementById('footer-mail');if(!a)return;var m=a.dataset.u+'@'+a.dataset.d;a.href='mailto:'+m;a.textContent=m;})();</script>
 
   <script defer src="/assets/lp.js?v=1120"></script>
-  <script defer src="/assets/app.js?v=1202m"></script>
+  <script defer src="/assets/app.js?v=1204a"></script>
   <script>
     // 결과 화면의 바깥 링크 클릭(공연·전시 예매, 음반 등)과 섹션 도달을 기록
     (function () {

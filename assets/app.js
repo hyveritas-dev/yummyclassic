@@ -350,22 +350,22 @@
     });
     // ---- Start screen ----
     Object.assign(I18N.en, {
-      introKicker: 'Today’s classical, chosen by a painting', introH1: 'The painting you choose<br />recommends today’s<br />classical piece',
-      introSub: 'Pick 5 paintings and get your 10 classical pieces in about 20 seconds.', introCta: 'Start choosing',
+      introKicker: 'Today’s classical', introH1: 'Your mood today<br />and the paintings you love<br />choose your classical music',
+      introSub: 'One mood and a few paintings: your 10 classical pieces in about 20 seconds.', introCta: 'Start with today’s mood →',
       introMeta: 'About 20 sec · No sign-up · No wrong answers', introExLabel: 'Your result looks like this', introExKick: 'Today’s classical',
       introExPiece: 'Debussy, “Clair de lune”', introExWhy: 'For a day you chose Monet’s Impression, Sunrise',
       introPlayAria: 'Play the sample piece', introPlayMsg: 'This is a sample. Pick a few paintings and in 20 seconds you can play the piece chosen for you.', introPlayGo: 'Start now →',
     });
     Object.assign(I18N.ko, {
-      introKicker: '그림으로 고르는 오늘의 클래식', introH1: '당신이 선택한 그림이<br />오늘의 클래식을<br />추천해 줍니다',
-      introSub: '그림 5번만 고르면, 20초 안에 나만의 클래식 10곡이 나와요.', introCta: '그림 고르러 가기',
+      introKicker: '오늘의 클래식', introH1: '오늘 기분과<br />끌리는 명화로<br />클래식을 추천해 드려요',
+      introSub: '기분 하나, 그림 몇 장만 고르면 20초 안에 나만의 클래식 10곡이 나와요.', introCta: '오늘 기분으로 시작하기 →',
       introMeta: '약 20초 · 회원가입 없음 · 정답 없음', introExLabel: '결과는 이렇게 나와요', introExKick: '오늘의 클래식',
       introExPiece: '드뷔시 「달빛」', introExWhy: '모네 〈인상, 해돋이〉를 고른 날',
       introPlayAria: '예시 곡 재생', introPlayMsg: '이건 예시예요. 그림 몇 장만 고르면, 20초 뒤 나에게 맞는 추천곡을 바로 들을 수 있어요.', introPlayGo: '지금 시작 →',
     });
     Object.assign(I18N.ja, {
-      introKicker: '絵で選ぶ、今日のクラシック', introH1: 'あなたが選んだ絵が<br />今日のクラシックを<br />おすすめします',
-      introSub: '絵を5回選ぶだけで、約20秒であなただけのクラシック10曲が届きます。', introCta: '絵を選びに行く',
+      introKicker: '今日のクラシック', introH1: '今日の気分と<br />惹かれる名画で<br />クラシックをおすすめします',
+      introSub: '気分ひとつと絵を何枚か選ぶだけで、約20秒であなただけのクラシック10曲が届きます。', introCta: '今日の気分から始める →',
       introMeta: '約20秒 · 会員登録なし · 正解なし', introExLabel: '結果はこんなふうに届きます', introExKick: '今日のクラシック',
       introExPiece: 'ドビュッシー「月の光」', introExWhy: 'モネ《印象・日の出》を選んだ日に',
       introPlayAria: 'サンプル曲を再生', introPlayMsg: 'これはサンプルです。絵を何枚か選ぶだけで、20秒後にあなたへのおすすめ曲をすぐ聴けます。', introPlayGo: '今すぐ始める →',
@@ -5518,8 +5518,8 @@
     Object.assign(I18N.ko, {
       dailyKick: '{d} · 오늘의 메뉴', dailyH: '‘{t}’\u2060의<br />오늘의 클래식 메뉴',
       dailySub: '오늘의 그림 한 점과 클래식 한 곡을 차렸어요. 그림을 보며 들어 보세요.',
-      dailyTaste: '오늘의 맛 · {m}', dailyShare: '친구에게 오늘의 곡 보내기', dailyRetest: '오늘의 클래식 메뉴 받기', dailyListen: '▶ 오늘의 곡 듣기',
-      dailyLast: '내 클래식 플레이리스트 보기', dailyNote: '내일은 다른 그림과 곡이 차려져요 · {n}번째 메뉴',
+      dailyTaste: '오늘의 맛 · {m}', dailyShare: '친구에게 오늘의 곡 보내기', dailyRetest: '오늘 기분 + 그림으로<br />새 플레이리스트 받기', dailyRetestSub: '기분 하나, 그림 몇 장 · 20초면 오늘의 클래식 10곡', dailyListen: '▶ 오늘의 곡 듣기',
+      dailyLast: '지난 플레이리스트 듣기', dailyRoom: '내 미니룸 가기', dailyNote: '내일은 다른 그림과 곡이 차려져요 · {n}번째 메뉴',
       dailyFrKick: '{d} · 친구가 보낸 오늘의 곡', dailyFrH: '친구가 보낸<br />오늘의 클래식', dailyFrHT: '‘{t}’ 친구가 보낸<br />오늘의 클래식',
       dailyFrSub: '친구가 오늘 고른 그림과 곡이에요. 들어 보고, 나는 어떤 그림에 끌리는지 골라 보세요.', dailyFrTry: '나도 그림 골라 보기 →', dailyFrNote: '그림 몇 장만 고르면 20초 만에 나만의 클래식 10곡이 나와요',
       dailyShareText: '오늘 내가 듣는 클래식: {p} × {s}\n같이 들어 보고, 너도 끌리는 그림 골라 봐 — 냠냠클래식', dailyCopied: '링크를 복사했어요',
@@ -5527,9 +5527,9 @@
     Object.assign(I18N.en, {
       dailyKick: '{d} · Today’s menu', dailyH: 'Today’s classical menu<br />for ‘{t}’',
       dailySub: 'One painting and one piece, set for you today. Listen while you look.',
-      dailyTaste: 'Today’s flavour · {m}', dailyShare: 'Send today’s piece to a friend', dailyRetest: 'Get my classical menu',
+      dailyTaste: 'Today’s flavour · {m}', dailyShare: 'Send today’s piece to a friend', dailyRetest: 'New playlist from<br />today’s mood &amp; paintings', dailyRetestSub: 'One mood, a few paintings · 10 pieces in about 20 seconds',
       dailyListen: '▶ Listen to today’s piece',
-      dailyLast: 'See my playlist', dailyNote: 'Tomorrow brings a new painting and piece · menu no. {n}',
+      dailyLast: 'Play my last playlist', dailyRoom: 'Go to my Mini-room', dailyNote: 'Tomorrow brings a new painting and piece · menu no. {n}',
       dailyFrKick: '{d} · Sent by a friend', dailyFrH: 'Today’s classical,<br />sent by a friend', dailyFrHT: 'Today’s classical, sent by<br />a ‘{t}’ friend',
       dailyFrSub: 'This is the painting and piece your friend chose today. Have a listen, then see which paintings draw you.', dailyFrTry: 'Pick my own paintings →', dailyFrNote: 'Pick a few paintings and get ten classical pieces of your own in about 20 seconds',
       dailyShareText: 'What I’m listening to today: {p} × {s}\nHave a listen, then pick the paintings that draw you — Yummy Classic', dailyCopied: 'Link copied',
@@ -5537,9 +5537,9 @@
     Object.assign(I18N.ja, {
       dailyKick: '{d} · 今日のメニュー', dailyH: '「{t}」\u2060の<br />今日のクラシック・メニュー',
       dailySub: '今日の絵一枚とクラシック一曲をご用意しました。絵を見ながら聴いてみてください。',
-      dailyTaste: '今日の味わい · {m}', dailyShare: '今日の曲を友だちに送る', dailyRetest: '今日のクラシック・メニューをもらう',
+      dailyTaste: '今日の味わい · {m}', dailyShare: '今日の曲を友だちに送る', dailyRetest: '今日の気分と絵で<br />新しいプレイリストをもらう', dailyRetestSub: '気分ひとつ、絵を何枚か · 約20秒で今日のクラシック10曲',
       dailyListen: '▶ 今日の曲を聴く',
-      dailyLast: '私のプレイリストを見る', dailyNote: '明日は別の絵と曲が届きます · {n}回目のメニュー',
+      dailyLast: '前のプレイリストを聴く', dailyRoom: '私のミニルームへ', dailyNote: '明日は別の絵と曲が届きます · {n}回目のメニュー',
       dailyFrKick: '{d} · 友だちから届いた今日の曲', dailyFrH: '友だちから届いた<br />今日のクラシック', dailyFrHT: '「{t}」の友だちから届いた<br />今日のクラシック',
       dailyFrSub: '友だちが今日選んだ絵と曲です。聴いてみて、あなたはどの絵に惹かれるか選んでみてください。', dailyFrTry: '私も絵を選んでみる →', dailyFrNote: '絵を数枚選ぶだけで、約20秒で自分だけのクラシック10曲が見つかります',
       dailyShareText: '今日私が聴いているクラシック: {p} × {s}\n一緒に聴いて、あなたも惹かれる絵を選んでみて — ヤミークラシック', dailyCopied: 'リンクをコピーしました',
@@ -5636,11 +5636,13 @@
         document.getElementById('daily-share').hidden = DAILY_FR;   // share only appears once they have listened
       });
       li.append(body, myHeart(r, 'daily'), b);
-      document.getElementById('daily-listen').textContent = t.dailyListen;
-      document.getElementById('daily-retest').textContent = fr ? t.dailyFrTry : t.dailyRetest;
+      { const rb = document.getElementById('daily-retest');
+        rb.querySelector('.dh-t').innerHTML = fr ? t.dailyFrTry : t.dailyRetest;
+        rb.querySelector('.dh-s').textContent = fr ? '' : (t.dailyRetestSub || ''); }
       document.getElementById('daily-share').textContent = t.dailyShare;
       document.getElementById('daily-share').hidden = fr || !renderDaily.played;
       document.getElementById('daily-last').textContent = t.dailyLast;
+      document.getElementById('daily-room').textContent = t.dailyRoom;
       { const fo = document.getElementById('daily-follow'); fo.textContent = '매일 오늘의 그림 받기 (블로그 이웃)'; fo.hidden = !ko || !!fr; if (!fo._t) { fo._t = 1; fo.addEventListener('click', () => track('follow_click', { src: 'daily' })); } }
       { const run = fr ? 0 : dailyStreak(day); document.getElementById('daily-note').textContent = (fr ? t.dailyFrNote : t.dailyNote.replace('{n}', n)) + (run >= 2 ? ' · ' + mt('streak').replace('{n}', run) : ''); }
       if (!renderDaily.seen) { renderDaily.seen = true; track(fr ? 'daily_friend_open' : 'daily_view', { type: dailyNow.me.t || '', painting: p.id, visit_n: n }); }
@@ -5658,7 +5660,8 @@
       if (!root.classList.contains('daily-on')) return;
       root.classList.remove('intro-on');
       renderDaily();
-      document.getElementById('daily-listen').addEventListener('click', () => {
+      const dl = document.getElementById('daily-listen');
+      if (dl) dl.addEventListener('click', () => {
         const li = document.getElementById('daily-li'), pb = li.querySelector('.pl-btn');
         if (!pb) return;
         track('daily_listen_cta', { type: (dailyNow && dailyNow.me.t) || '' });
@@ -5684,6 +5687,13 @@
         const me = dailyMe(); if (!me) return;
         track('daily_last_result', { type: me.t });
         const q = new URLSearchParams({ e: me.e, p: me.p.join(','), a: me.a || '', lang, me: '1' });
+        location.href = location.pathname + '?' + q.toString();
+      });
+      // 2026-12-04: straight to the mini-room (tab 2) of the last result
+      document.getElementById('daily-room').addEventListener('click', () => {
+        const me = dailyMe(); if (!me) return;
+        track('daily_room', { type: me.t });
+        const q = new URLSearchParams({ e: me.e, p: me.p.join(','), a: me.a || '', lang, me: '1', rt: '2' });
         location.href = location.pathname + '?' + q.toString();
       });
     }
@@ -5892,7 +5902,9 @@
       if (!RT.bar) return;
       RT.key = currentEra + ':' + [...picks].sort().join(',');
       let lv = 1; try { const s = JSON.parse(localStorage.getItem('yc-rt') || 'null'); if (s && s.k === RT.key) lv = Math.min(3, Math.max(1, s.lv | 0)); } catch (e) {}
-      Object.values(RT.next).forEach(b => { b._glowDone = 0; b.classList.remove('rt-glow'); }); RT.lv = lv; rtSave(); rtGo(1, false);
+      let tab = 1;
+      try { const q = new URLSearchParams(location.search); if (q.get('rt') === '2' && !rtOnResult.used) { rtOnResult.used = true; tab = 2; lv = Math.max(lv, 2); q.delete('rt'); history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash); } } catch (e) {}
+      Object.values(RT.next).forEach(b => { b._glowDone = 0; b.classList.remove('rt-glow'); }); RT.lv = lv; rtSave(); rtGo(tab, false);
     }
     function rtReset() { if (!RT.bar) return; Object.values(RT.next).forEach(b => { b._glowDone = 0; b.classList.remove('rt-glow'); }); RT.lv = 1; RT.cur = 1; document.documentElement.dataset.rt = '1'; rtPaint(); }
 
@@ -6179,12 +6191,12 @@
       document.getElementById('intro-go').addEventListener('click', () => start('button'));
       // play on the sample: no audio yet, a nudge that the real piece is 20 seconds away
       const play = document.getElementById('intro-play'), msg = document.getElementById('intro-msg');
-      play.addEventListener('click', () => {
+      if (play && msg) play.addEventListener('click', () => {
         msg.hidden = false;
         play.classList.remove('ping'); void play.offsetWidth; play.classList.add('ping');
         track('intro_play_tap');
       });
-      msg.addEventListener('click', () => start('play_msg'));
+      if (msg) msg.addEventListener('click', () => start('play_msg'));
       document.querySelectorAll('a[href="#choose"]').forEach(a => a.addEventListener('click', () => start('link')));
     })();
     renderVsBanner();
