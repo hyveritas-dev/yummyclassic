@@ -519,6 +519,35 @@
     .sns-dock .ic-yt { --ic: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/youtube.svg); background: #FF0000; }
     .sns-dock .ic-ig { --ic: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/instagram.svg); background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
     .sns-dock .ic-fb { --ic: url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/facebook.svg); background: #0866FF; }
+    /* ===== 냠냠클래식 YouTube band (result tab 1, right under the recommended pieces) ===== */
+    .yt-band { margin: 4.5rem auto 0; max-width: 64rem; padding: 2rem 1.25rem 2.25rem; border-radius: 28px; background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1px solid rgba(244,233,208,.16); text-align: center; }
+    .yt-head { display: flex; flex-direction: column; align-items: center; gap: .55rem; }
+    .yt-logo { width: 64px; height: 64px; border-radius: 18px; background: #FF0000; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(255,0,0,.28); }
+    .yt-logo::before { content: ""; width: 0; height: 0; border-left: 20px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; margin-left: 5px; }
+    .yt-band h3 { font-size: clamp(1.7rem, 4.6vw, 2.6rem); line-height: 1.15; color: var(--vanilla); margin: .2rem 0 0; }
+    .yt-sub { color: rgba(244,233,208,.72); font-size: 1.05rem; margin: 0; }
+    .yt-sub-btn { display: inline-flex; align-items: center; gap: .55rem; margin-top: .6rem; padding: .95rem 1.7rem; border-radius: 999px; background: #FF0000; color: #fff !important; font-weight: 800; font-size: 1.15rem; text-decoration: none; box-shadow: 0 6px 18px rgba(255,0,0,.3); transition: transform .2s ease, box-shadow .2s ease; }
+    .yt-sub-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(255,0,0,.38); }
+    .yt-feature { position: relative; margin: 1.75rem auto 0; max-width: 52rem; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 14px 40px rgba(0,0,0,.4); }
+    .yt-feature[hidden], .yt-shorts[hidden], .yt-shorts-h[hidden] { display: none; }
+    .yt-lite { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: #000 center / cover no-repeat; display: block; }
+    .yt-lite::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,0) 55%); }
+    .yt-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; display: inline-flex; align-items: center; gap: .5rem; padding: .9rem 1.5rem; border-radius: 999px; background: rgba(255,0,0,.94); color: #fff; font-weight: 800; font-size: 1.1rem; box-shadow: 0 6px 22px rgba(0,0,0,.45); transition: transform .2s ease; white-space: nowrap; }
+    .yt-lite:hover .yt-play { transform: translate(-50%, -50%) scale(1.06); }
+    .yt-play::before { content: ""; border-left: 14px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+    .yt-ttl { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: .9rem 1.1rem; color: #fff; font-weight: 700; font-size: 1.05rem; text-align: left; line-height: 1.35; }
+    .yt-feature iframe, .yt-card iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .yt-shorts-h { margin: 2rem 0 .8rem; color: var(--vanilla); font-weight: 800; font-size: 1.2rem; }
+    .yt-shorts { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; -webkit-overflow-scrolling: touch; }
+    .yt-card { flex: 0 0 auto; width: clamp(150px, 38vw, 200px); scroll-snap-align: start; text-align: left; }
+    .yt-card .yt-frame { position: relative; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #000; }
+    .yt-card .yt-lite .yt-play { padding: .6rem 1rem; font-size: .95rem; }
+    .yt-card .yt-lite .yt-play::before { border-left-width: 11px; border-top-width: 7px; border-bottom-width: 7px; }
+    .yt-card p { margin: .5rem 2px 0; color: rgba(244,233,208,.85); font-size: .92rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .yt-more { display: inline-block; margin-top: 1.2rem; color: var(--vanilla); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+    footer.site .footer-sns a:first-child { padding: 9px 18px 9px 12px; font-size: 1.05em; }
+    footer.site .footer-sns a:first-child .ic { width: 26px; height: 26px; }
+    @media (max-width: 520px) { .yt-band { margin-top: 3.5rem; padding: 1.6rem .9rem 1.8rem; border-radius: 22px; } .yt-sub-btn { width: 100%; justify-content: center; } }
     @media (max-width: 520px) { .sns-dock { right: 12px; } .sns-dock a { width: 44px; height: 44px; } .sns-dock .ic { width: 24px; height: 24px; } }
 
 
@@ -1731,6 +1760,19 @@
                 </div>
                 </div>
                 </div>
+                <!-- 냠냠클래식 YouTube: big channel banner + videos that play right here (filled from /api/yt) -->
+                <section id="yt-band" class="yt-band" aria-labelledby="yt-h">
+                  <div class="yt-head">
+                    <span class="yt-logo" aria-hidden="true"></span>
+                    <h3 id="yt-h" class="font-serif">냠냠클래식 유튜브</h3>
+                    <p class="yt-sub" data-yt="sub">추천곡을 들으셨다면, 클래식 이야기는 영상으로 만나 보세요</p>
+                    <a class="yt-sub-btn" href="https://www.youtube.com/channel/UC_OK0i0xIMVrFUJbG0xl7Lg?sub_confirmation=1" target="_blank" rel="noopener" data-yt="subBtn">유튜브 채널 구독하기</a>
+                  </div>
+                  <div id="yt-feature" class="yt-feature" hidden></div>
+                  <p class="yt-shorts-h" data-yt="shortsH" hidden>짧은 영상</p>
+                  <div id="yt-shorts" class="yt-shorts" hidden></div>
+                  <a class="yt-more" href="https://www.youtube.com/@%EB%83%A0%EB%83%A0%ED%81%B4%EB%9E%98%EC%8B%9D/videos" target="_blank" rel="noopener" data-yt="more">영상 전체 보기 (유튜브)</a>
+                </section>
               </div>
 
               <!-- 명화 프사: Kakao profile + background from a masterpiece (Korean page only; filled by assets/psa.js) -->
@@ -1971,11 +2013,58 @@
     // a new test run hides it again until the new pieces have been seen
     new MutationObserver(function(){if(!res.classList.contains('open')){seen=false;sync();}}).observe(res,{attributes:true,attributeFilter:['class']});
   })();</script>
+  <script>(function(){
+    var band=document.getElementById('yt-band'); if(!band)return;
+    var feat=document.getElementById('yt-feature'), row=document.getElementById('yt-shorts'), rowH=band.querySelector('[data-yt="shortsH"]');
+    var T={ko:{sub:'추천곡을 들으셨다면, 클래식 이야기는 영상으로 만나 보세요',subBtn:'유튜브 채널 구독하기',shortsH:'짧은 영상',more:'영상 전체 보기 (유튜브)',play:'영상 보기',title:'냠냠클래식 유튜브'},
+           en:{sub:'Enjoyed your pieces? Meet the stories behind them on video.',subBtn:'Subscribe on YouTube',shortsH:'Shorts',more:'All videos on YouTube',play:'Play',title:'Yummy Classic on YouTube'},
+           ja:{sub:'おすすめ曲のあとは、クラシックの物語を動画でどうぞ',subBtn:'YouTubeチャンネル登録',shortsH:'ショート動画',more:'すべての動画（YouTube）',play:'再生',title:'Yummy Classic YouTube'}};
+    function L(){var l=(document.documentElement.lang||'ko').slice(0,2);return T[l]||T.ko;}
+    function paintText(){var t=L();band.querySelectorAll('[data-yt]').forEach(function(el){var k=el.dataset.yt;if(t[k])el.textContent=t[k];});var h=document.getElementById('yt-h');if(h)h.textContent=t.title;band.querySelectorAll('.yt-play').forEach(function(b){b.textContent=t.play;});}
+    new MutationObserver(paintText).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    var warmed=false;function warm(){if(warmed)return;warmed=true;['https://www.youtube-nocookie.com','https://www.google.com','https://i.ytimg.com'].forEach(function(h){var l=document.createElement('link');l.rel='preconnect';l.href=h;l.crossOrigin='';document.head.appendChild(l);});}
+    var live=null;
+    function reset(){if(!live)return;var box=live.box;box.innerHTML='';box.appendChild(live.btn);live=null;}
+    // a recommended piece starting elsewhere stops the channel video
+    document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.pl-btn'))reset();},true);
+    function lite(box,v,isShort){
+      var b=document.createElement('button');b.type='button';b.className='yt-lite';
+      var thumb=isShort?'https://i.ytimg.com/vi/'+v.id+'/oar2.jpg':'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg';
+      b.style.backgroundImage='url("'+thumb+'"), url("https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg")';
+      b.setAttribute('aria-label',L().play+': '+v.title);
+      b.innerHTML='<span class="yt-play"></span>'+(isShort?'':'<span class="yt-ttl"></span>');
+      b.querySelector('.yt-play').textContent=L().play; if(!isShort)b.querySelector('.yt-ttl').textContent=v.title;
+      b.addEventListener('pointerenter',warm,{once:true});b.addEventListener('focus',warm,{once:true});
+      b.addEventListener('click',function(){
+        warm(); reset(); try{window.ycStopPlayer&&window.ycStopPlayer();}catch(e){}
+        var f=document.createElement('iframe');
+        f.src='https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&playsinline=1&rel=0&modestbranding=1';
+        f.title=v.title; f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true;
+        box.innerHTML=''; box.appendChild(f); live={box:box,btn:b};
+        try{window.gtag&&gtag('event','yt_play',{video_id:v.id,short:isShort?1:0});}catch(e){}
+      });
+      box.appendChild(b);
+    }
+    var loaded=false;
+    function load(){
+      if(loaded)return;loaded=true;
+      fetch('/api/yt').then(function(r){return r.json();}).then(function(d){
+        var items=(d&&d.items)||[]; if(!items.length)return;
+        var longs=items.filter(function(i){return !i.short;}), shorts=items.filter(function(i){return i.short;});
+        var top=longs[0]||shorts.shift();
+        if(top){lite(feat,top,false);feat.hidden=false;}
+        shorts.slice(0,12).forEach(function(v){var c=document.createElement('div');c.className='yt-card';var fr=document.createElement('div');fr.className='yt-frame';c.appendChild(fr);var p=document.createElement('p');p.textContent=v.title.replace(/\s*#\S+/g,'').trim()||v.title;c.appendChild(p);lite(fr,v,true);row.appendChild(c);});
+        if(row.children.length){row.hidden=false;rowH.hidden=false;}
+      }).catch(function(){});
+    }
+    paintText();
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();load();}},{rootMargin:'900px 0px'});io.observe(band);}else load();
+  })();</script>
   <script>(function(){var b=document.getElementById('footer-cards');if(!b)return;b.addEventListener('click',function(){if(window.YC_CARDS)return window.YC_CARDS.open();var s=document.createElement('script');s.src='/assets/cards.js?v=ab6e576e';s.onload=function(){window.YC_CARDS&&window.YC_CARDS.open();};document.head.appendChild(s);});})();</script>
   <script>(function(){var a=document.getElementById('footer-mail');if(!a)return;var m=a.dataset.u+'@'+a.dataset.d;a.href='mailto:'+m;a.textContent=m;})();</script>
 
   <script defer src="/assets/lp.js?v=1120"></script>
-  <script defer src="/assets/app.js?v=1204b"></script>
+  <script defer src="/assets/app.js?v=1208y"></script>
   <script>
     // 결과 화면의 바깥 링크 클릭(공연·전시 예매, 음반 등)과 섹션 도달을 기록
     (function () {

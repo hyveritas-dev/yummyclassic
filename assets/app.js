@@ -1501,6 +1501,7 @@
       activePlayer = null; activeLi = null;
       if (window.ycLP) ycLP.track(null);
     }
+    window.ycStopPlayer = stopPlayer;   // the YouTube band under the pieces stops the list player before it plays
     function playNext(li) {
       let n = li.nextElementSibling;
       while (n && !n.dataset.yt) n = n.nextElementSibling;

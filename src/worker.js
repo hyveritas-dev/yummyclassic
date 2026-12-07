@@ -447,6 +447,33 @@ const CHANNEL_LINKS = {
   '/k': 'utm_source=kakao&utm_medium=friend',
 };
 
+// 냠냠클래식 YouTube channel: latest uploads from the public RSS feed (no API key), cached 30 min
+const YT_CHANNEL = 'UC_OK0i0xIMVrFUJbG0xl7Lg';
+async function ytVideos(request, env, ctx, url) {
+  const cache = caches.default, key = new Request(url.origin + '/api/yt?cv=1');
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  let items = [];
+  try {
+    const r = await fetch('https://www.youtube.com/feeds/videos.xml?channel_id=' + YT_CHANNEL, { headers: { 'user-agent': 'Mozilla/5.0 yummyclassic' } });
+    if (r.ok) {
+      const x = await r.text();
+      const un = t => t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+      items = x.split('<entry>').slice(1).map(e => {
+        const id = (e.match(/<yt:videoId>([\w-]{11})<\/yt:videoId>/) || [])[1];
+        const title = un((e.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || '');
+        const link = (e.match(/<link rel="alternate" href="([^"]+)"/) || [])[1] || '';
+        const date = (e.match(/<published>([^<]+)<\/published>/) || [])[1] || '';
+        const views = +((e.match(/<media:statistics views="(\d+)"/) || [])[1] || 0);
+        return id ? { id, title, short: link.includes('/shorts/'), date: date.slice(0, 10), views } : null;
+      }).filter(Boolean);
+    }
+  } catch (e) { /* feed down: empty list, the page falls back to the channel link */ }
+  const res = json({ channel: YT_CHANNEL, items }, 200, items.length ? 1800 : 60);
+  if (items.length) ctx.waitUntil(cache.put(key, res.clone()));
+  return res;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -466,6 +493,7 @@ export default {
     if (url.pathname === '/api/trend') return trend(request, env, ctx, url);
     if (url.pathname === '/api/translate') return translate(request, env, ctx, url);
     if (url.pathname === '/api/stat') return stat(request, env, ctx, url);
+    if (url.pathname === '/api/yt') return ytVideos(request, env, ctx, url);
     if (url.pathname === '/api/fb') return feedback(request, env, ctx, url);
     if (url.pathname.startsWith('/img/')) return paintingImage(request, ctx, url);
     if (url.pathname === '/s') return page(request, env, url);
