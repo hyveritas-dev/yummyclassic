@@ -2047,13 +2047,15 @@
       });
       box.appendChild(b);
     }
+    // pinned main video (channel's latest upload is used when this is null)
+    var FEATURED={id:'svvjC_hdIZA',title:'쇼팽 일대기 3편 「상드와 함께한 9년」'};
     var loaded=false;
     function load(){
       if(loaded)return;loaded=true;
       fetch('/api/yt').then(function(r){return r.json();}).then(function(d){
         var items=(d&&d.items)||[]; if(!items.length)return;
         var longs=items.filter(function(i){return !i.short;}), shorts=items.filter(function(i){return i.short;});
-        var top=longs[0]||shorts.shift();
+        var top=FEATURED||longs[0]||shorts.shift();
         if(top){lite(feat,top,false);feat.hidden=false;}
         shorts.slice(0,12).forEach(function(v){var c=document.createElement('div');c.className='yt-card';var fr=document.createElement('div');fr.className='yt-frame';c.appendChild(fr);var p=document.createElement('p');p.textContent=v.title.replace(/\s*#\S+/g,'').trim()||v.title;c.appendChild(p);lite(fr,v,true);row.appendChild(c);});
         if(row.children.length){row.hidden=false;rowH.hidden=false;}
